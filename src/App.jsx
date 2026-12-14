@@ -13,11 +13,6 @@ export default function App() {
   const { user, clinic, loading, logout } = useAuth();
   const [currentPage, setCurrentPage] = useState('dashboard');
 
-  const handleLogout = () => {
-    setCurrentPage('dashboard');
-    logout();
-  };
-
   const getMenuItems = () => {
     const commonItems = [
       { id: 'dashboard', label: 'Dashboard', icon: '📊' },
@@ -102,7 +97,7 @@ export default function App() {
 
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t bg-white">
           <button
-            onClick={handleLogout}
+            onClick={logout}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
           >
             <span className="text-xl">🚪</span>
